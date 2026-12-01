@@ -1,24 +1,20 @@
 class Solution {
     public int maxSubArray(int[] nums) {
+        int maxSum = Integer.MIN_VALUE;
+        int currentSum = 0;
         
-        long maxS = Long.MIN_VALUE;
-
-        long sum = 0;
-
-        for(int i = 0; i < nums.length; i++){
-
-            sum = sum + nums[i];
-
-            if(sum > maxS){
-                maxS = sum;
+        for (int i = 0; i < nums.length; i++) {
+            currentSum += nums[i];
+            
+            if (currentSum > maxSum) {
+                maxSum = currentSum;
             }
-
-            if(sum < 0){
-                sum = 0;
+            
+            if (currentSum < 0) {
+                currentSum = 0;
             }
         }
-
-        return (int)maxS;
-
+        
+        return maxSum;
     }
 }
